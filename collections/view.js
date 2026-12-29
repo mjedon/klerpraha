@@ -40,7 +40,7 @@
     return c.name+' · '+(theme||room(c))+' · '+t.image+' '+(i+1);
   }
   function img(c,i,first=false){
-    return '<img src="'+e(c.images[i])+'" loading="'+(first?'eager':'lazy')+'" decoding="async"'+(first?' fetchpriority="high"':'')+' alt="'+e(alt(c,i))+'">';
+    return '<img src="'+e(klerAsset(c.images[i]))+'" loading="'+(first?'eager':'lazy')+'" decoding="async"'+(first?' fetchpriority="high"':'')+' alt="'+e(alt(c,i))+'">';
   }
   function picture(c,i,first=false){
     return '<button class="cl-photo'+(c.isolated.includes(i)?' cl-object':'')+'" type="button" data-zoom="'+i+'" aria-label="'+e(t.zoom+' · '+alt(c,i))+'">'+img(c,i,first)+'</button>';
@@ -58,7 +58,7 @@
   }
   function film(c,f,k){
     const title=(f.tour?t.tour:t.movie)+' · '+c.name;
-    return '<figure class="cl-film"'+(k===0?' id="collection-film"':'')+'><video controls playsinline preload="none" aria-label="'+e(title)+'" poster="'+e(f.poster)+'" src="'+e(f.src)+'"></video>'+
+    return '<figure class="cl-film"'+(k===0?' id="collection-film"':'')+'><video controls playsinline preload="none" aria-label="'+e(title)+'" poster="'+e(klerAsset(f.poster))+'" src="'+e(klerAsset(f.src))+'"></video>'+
       '<figcaption><span>'+e(title)+'</span><span>'+external(c.source,t.original)+(c.youtube&&k===0?outside('https://www.youtube.com/watch?v='+c.youtube,t.watch):'')+'</span></figcaption></figure>';
   }
   function stories(c){
@@ -84,7 +84,7 @@
   function card(p){
     if(!p.supplement)return window.KlerShop.productCard(p);
     const url='?product='+encodeURIComponent(p.slug);
-    return '<article class="ks-card"><div class="ks-card-img"><a href="'+url+'" tabindex="-1" aria-hidden="true"><img src="'+e(p.image)+'" alt="" width="1000" height="750" loading="lazy"></a></div>'+
+    return '<article class="ks-card"><div class="ks-card-img"><a href="'+url+'" tabindex="-1" aria-hidden="true"><img src="'+e(klerAsset(p.image))+'" alt="" width="1000" height="750" loading="lazy"></a></div>'+
       '<a class="ks-card-title" href="'+url+'">'+e(p.title)+'</a><p class="ks-card-description">'+e((p.details||[]).slice(0,2).map(d=>d[1]).join(' · '))+'</p><div class="ks-price">'+amount(p)+'</div><small class="ks-low"></small></article>';
   }
   function catalogue(c){
@@ -107,7 +107,7 @@
   function more(slug){
     if(!extra.has(slug))return '';
     const p=item(slug),c=sets[p.collection],label=e(p.title);
-    return '<article class="cl-wrap cl-supplement">'+reverse(slug)+'<div class="cl-hero"><img class="cl-pack" src="'+e(p.image)+'" alt="'+label+'"><div class="cl-intro"><h1>'+label+'</h1><p>'+e(p.description)+'</p><strong>'+amount(p)+'</strong><div class="cl-actions">'+external(p.url,t.shop)+'<a href="?page=kontakt">'+t.contact+'</a></div></div></div>'+
+    return '<article class="cl-wrap cl-supplement">'+reverse(slug)+'<div class="cl-hero"><img class="cl-pack" src="'+e(klerAsset(p.image))+'" alt="'+label+'"><div class="cl-intro"><h1>'+label+'</h1><p>'+e(p.description)+'</p><strong>'+amount(p)+'</strong><div class="cl-actions">'+external(p.url,t.shop)+'<a href="?page=kontakt">'+t.contact+'</a></div></div></div>'+
       '<section class="cl-specs"><h2>'+t.specifications+'</h2><dl>'+(p.details||[]).map(([k,v])=>'<div><dt>'+e(k)+'</dt><dd>'+e(v)+'</dd></div>').join('')+'</dl></section>'+
       '<a class="cl-featured" href="'+link(c.path)+'">'+img(c,c.header[0])+'<span>'+e(c.name)+' · '+t.view+'</span></a></article>';
   }

@@ -123,8 +123,8 @@
   }
   function productCard(p, short=false) {
     const href=q("product",p.slug);
-    const photo = p.image ? '<div class="ks-card-img"><a href="'+e(href)+'" tabindex="-1" aria-hidden="true"><img src="'+e(p.image)+'" alt="" loading="lazy" decoding="async" width="1088" height="816"></a></div>' : '';
-    const hover = p.roomImage ? '<a href="'+e(href)+'" class="ks-card-scene" tabindex="-1" aria-hidden="true"><img src="'+e(p.roomImage)+'" alt="" loading="lazy" decoding="async"></a>' : '';
+    const photo = p.image ? '<div class="ks-card-img"><a href="'+e(href)+'" tabindex="-1" aria-hidden="true"><img src="'+e(klerAsset(p.image))+'" alt="" loading="lazy" decoding="async" width="1088" height="816"></a></div>' : '';
+    const hover = p.roomImage ? '<a href="'+e(href)+'" class="ks-card-scene" tabindex="-1" aria-hidden="true"><img src="'+e(klerAsset(p.roomImage))+'" alt="" loading="lazy" decoding="async"></a>' : '';
     return '<article class="ks-card'+(p.image?'':' ks-text-only')+'">'+photo+hover+buttonFav(p)+'<a class="ks-card-title" href="'+e(href)+'">'+e(p.title)+'</a>'+(short?'':'<p class="ks-card-description">'+e(brief(p))+'</p>'+(p.seating&&p.optionCount>1?'<a class="st-option-count" href="'+e(href)+'">'+p.optionCount+window.KlerSK.count(p.optionCount," variant"," varianty"," variantov")+'</a>':''))+(p.seating&&p.unavailable?'<span class="sf-stock">Momentálne nedostupné</span>':'')+'<div class="ks-price'+((hasPrice(p.price)&&hasPrice(p.previousPrice)&&p.previousPrice>p.price)?' sale':'')+'">'+kz(p.price)+((hasPrice(p.price)&&hasPrice(p.previousPrice)&&p.previousPrice>p.price)?' <del>'+kz(p.previousPrice)+'</del>':'')+'</div><small class="ks-low">'+(p.minPrice?'Najnižšia cena za posledných 30 dní: '+kz(p.minPrice):'')+'</small></article>';
   }
   function home(el) {
@@ -147,7 +147,7 @@
     if ("ResizeObserver" in window) new ResizeObserver(update).observe(rail);
   }
   function crumb(label, parent) {
-    return '<nav class="ks-crumb" aria-label="Navigačná cesta"><a href="slovensky.html">Domov</a> <span>/</span> '+(parent?'<a href="'+e(parent[0])+'">'+e(parent[1])+'</a> <span>/</span> ':'')+'<span>'+e(label)+'</span></nav>';
+    return '<nav class="ks-crumb" aria-label="Navigačná cesta"><a href="slovensky">Domov</a> <span>/</span> '+(parent?'<a href="'+e(parent[0])+'">'+e(parent[1])+'</a> <span>/</span> ':'')+'<span>'+e(label)+'</span></nav>';
   }
   function collectionLink(item){
     return '<a href="'+e(item[0])+'" class="ks-chip">'+e(item[1])+'</a>';
@@ -218,8 +218,8 @@
 
     const sale=hasPrice(p.price)&&hasPrice(p.previousPrice)&&p.previousPrice>p.price;
     const back=p.room?[q("room",p.room),rooms[p.room]]:[q("shop","all"),"Nábytok a dekorácie"];
-    const picture=p.image?'<div class="ks-full-photo"><button type="button" class="ks-gallery" aria-label="Zväčšiť obrázok produktu" data-ks-zoom="'+e(p.slug)+'"><img src="'+e(p.image)+'" alt="'+e(p.title)+'" width="1088" height="816"></button>'+
-      (p.roomImage?'<div class="ks-thumbs"><button type="button" aria-label="Pohľad na produkt" aria-pressed="true" data-ks-thumb="'+e(p.image)+'"><img alt="" src="'+e(p.image)+'"></button><button type="button" aria-label="Pohľad do interiéru" aria-pressed="false" data-ks-thumb="'+e(p.roomImage)+'"><img alt="" src="'+e(p.roomImage)+'"></button></div>':'')+'</div>':'';
+    const picture=p.image?'<div class="ks-full-photo"><button type="button" class="ks-gallery" aria-label="Zväčšiť obrázok produktu" data-ks-zoom="'+e(p.slug)+'"><img src="'+e(klerAsset(p.image))+'" alt="'+e(p.title)+'" width="1088" height="816"></button>'+
+      (p.roomImage?'<div class="ks-thumbs"><button type="button" aria-label="Pohľad na produkt" aria-pressed="true" data-ks-thumb="'+e(klerAsset(p.image))+'"><img alt="" src="'+e(klerAsset(p.image))+'"></button><button type="button" aria-label="Pohľad do interiéru" aria-pressed="false" data-ks-thumb="'+e(klerAsset(p.roomImage))+'"><img alt="" src="'+e(klerAsset(p.roomImage))+'"></button></div>':'')+'</div>':'';
     const summary='<div class="ks-summary">'+(sale?'<span class="ks-discount">Zľava '+Math.round((1-p.price/p.previousPrice)*100)+' %</span>':'')+
       '<h1>'+e(p.title)+'</h1>'+(p.sku?'<small>Číslo produktu: '+e(p.sku)+'</small>':'')+
       '<p class="ks-description" aria-label="Popis produktu">'+e(p.description)+'</p>'+
@@ -239,7 +239,7 @@
     if(!items.length) return crumb("Košík")+'<h1>Košík</h1>'+empty("Váš košík je prázdny.","?shop=all","Objaviť produkty");
     return crumb("Košík")+'<h1>Košík</h1><div class="ks-bag">'+items.map(([id,n])=>{
       const p=index.get(id);
-      return '<div class="ks-bag-line"><a href="'+e(q("product",id))+'">'+(p.image?'<img alt="" src="'+e(p.image)+'">':'Zobraziť produkt')+'</a><div><h2><a href="'+e(q("product",id))+'">'+e(p.title)+'</a></h2>'+(p.corner?'<p>Leňoška '+e(p.corner.toLowerCase())+' · Amaral 56</p>':p.furniture?'<p>'+e([brief(p),p.facets.Eckausrichtung,p.facets.Ausführung].filter(Boolean).join(' · '))+'</p>':'')+'<span>'+kz(p.price)+' / ks</span><div class="ks-step"><button data-ks-step="-1" data-id="'+e(id)+'" aria-label="Znížiť množstvo"'+(n<=1?' disabled':'')+'>−</button><span aria-label="Množstvo">'+n+'</span><button data-ks-step="1" data-id="'+e(id)+'" aria-label="Zvýšiť množstvo"'+(n>=99?' disabled':'')+'>+</button></div><a class="ks-to-shop" href="'+e(p.url)+'" hreflang="cs">Objednať v KLER (CZ)</a></div><strong>'+kz(p.price*n)+'</strong><button class="ks-remove" data-ks-remove="'+e(id)+'" aria-label="'+e(p.title)+' – odstrániť z košíka">'+trash+'</button></div>';
+      return '<div class="ks-bag-line"><a href="'+e(q("product",id))+'">'+(p.image?'<img alt="" src="'+e(klerAsset(p.image))+'">':'Zobraziť produkt')+'</a><div><h2><a href="'+e(q("product",id))+'">'+e(p.title)+'</a></h2>'+(p.corner?'<p>Leňoška '+e(p.corner.toLowerCase())+' · Amaral 56</p>':p.furniture?'<p>'+e([brief(p),p.facets.Eckausrichtung,p.facets.Ausführung].filter(Boolean).join(' · '))+'</p>':'')+'<span>'+kz(p.price)+' / ks</span><div class="ks-step"><button data-ks-step="-1" data-id="'+e(id)+'" aria-label="Znížiť množstvo"'+(n<=1?' disabled':'')+'>−</button><span aria-label="Množstvo">'+n+'</span><button data-ks-step="1" data-id="'+e(id)+'" aria-label="Zvýšiť množstvo"'+(n>=99?' disabled':'')+'>+</button></div><a class="ks-to-shop" href="'+e(p.url)+'" hreflang="cs">Objednať v KLER (CZ)</a></div><strong>'+kz(p.price*n)+'</strong><button class="ks-remove" data-ks-remove="'+e(id)+'" aria-label="'+e(p.title)+' – odstrániť z košíka">'+trash+'</button></div>';
     }).join("")+'</div><div class="ks-total"><span>Medzisúčet</span><strong>'+kz(items.reduce((sum,[id,n])=>sum+index.get(id).price*n,0))+'</strong></div><p class="ks-order-note">Váš výber je uložený v tomto zariadení. Na stránke produktu v českom e-shope KLER si vyberiete variant a dokončíte objednávku.</p>';
   }
   function catTitle(slug){
@@ -446,7 +446,7 @@
     const d=document.createElement("dialog");
     d.className="ks-lightbox";
     d.setAttribute("aria-label",p.title);
-    d.innerHTML='<button autofocus aria-label="Zatvoriť obrázok">×</button><img src="'+e(src || p.image)+'" alt="'+e(p.title)+'">';
+    d.innerHTML='<button autofocus aria-label="Zatvoriť obrázok">×</button><img src="'+e(klerAsset(src || p.image))+'" alt="'+e(p.title)+'">';
     d.addEventListener("close",()=>d.remove());
     d.addEventListener("click",event=>{if(event.target===d||event.target.closest("button"))d.close();});
     document.body.append(d);

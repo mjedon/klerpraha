@@ -1,14 +1,25 @@
 # Keep the short Slovak URL shared by the original site, including its query string.
 RewriteEngine On
 RewriteRule ^slovensky/$ /slovensky [R=302,L]
-RewriteRule ^slovensky$ slovensky.html [L]
+RewriteRule ^(?:index\.html|slovensky(?:\.html)?)?$ catalog-page.php [L]
+RewriteRule ^_styles/[0-9a-f]{16}/((?:fonts|navigation)\.css|(?:fonts|nav-media)/[A-Za-z0-9_-]+\.woff2?)$ $1 [L]
 
 # Real files take precedence, so a single product photo can be updated by Git.
-RewriteRule ^assets-bundles(?:/|$) - [F,L]
+RewriteRule ^(assets-bundles|templates)(?:/|$) - [F,L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^(catalog-photos|collections|furniture|idillio|info|product-photos|seating)/[A-Za-z0-9._/-]+\.(webp|avif|jpg)$ catalog-image.php [L]
 
 <IfModule mod_headers.c>
+  # HTML is served by catalog-page.php, bundled images by catalog-image.php.
+  <FilesMatch "(?i)\.html$">
+    Header set Cache-Control "public, max-age=300, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "(?i)\.(js|css|pdf)$">
+    Header set Cache-Control "public, max-age=3600, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "(?i)\.(avif|webp|jpe?g|png|gif|svg|mp4|webm|woff2?)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
   <IfModule mod_setenvif.c>
     SetEnvIfNoCase Host "^test\.kler-praha\.cz(:[0-9]+)?$" kler_preview=1
     Header always set X-Robots-Tag "noindex, nofollow" env=kler_preview

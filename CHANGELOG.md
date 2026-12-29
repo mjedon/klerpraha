@@ -4,11 +4,16 @@ Vývoj probíhá ve větvi [staging](https://github.com/mjedon/klerpraha/tree/st
 
 ## Připraveno k vydání
 
-### Odkazy v PDF katalozích
+### Mezipaměť a automatické verzování souborů
 
-- V obou katalozích vede všech 32 odkazů na katalog, místnosti, produkty a showroom na https://kler-praha.cz v příslušném jazyce. Vzhled všech 12 stran zůstal stejný.
+- Apache předává obě jazykové stránky skriptu catalog-page.php. Verze místních souborů vychází z adresáře nasazení a metadat souborů. Při výměně katalogů se odkazy změní bez ručního přepisování HTML. Stejnou verzi používají dynamické galerie a písma.
+- Produkční HTML má platnost 5 minut, PDF, JS a CSS 1 hodinu, fotografie, videa a písma 30 dní. Testovací HTML, JS a CSS vyžadují ověření při dalším použití. Šablony jsou v templates/. Odkazy na PDF používají catalog-download.php, protože VEDOS nastavuje statickým PDF platnost 30 dní. Původní přímé adresy PDF mohou zůstat v mezipaměti.
 
 ## Vydáno na ostrý web
+
+### Odkazy v PDF katalozích • [PR 2](https://github.com/mjedon/klerpraha/pull/2)
+
+- V obou katalozích vede všech 32 odkazů na katalog, místnosti, produkty a showroom na https://kler-praha.cz v příslušném jazyce. Vzhled všech 12 stran zůstal stejný.
 
 ### 0.0.2 • 29. 12. 2026
 
