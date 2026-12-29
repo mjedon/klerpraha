@@ -66,7 +66,7 @@
     p.album={
       label:src=>e(views[src].name),
       caption:src=>views[src].caption,
-      frame:(src,n,thumb=false)=>'<span class="id-frame fm-frame"><img src="'+e(src)+'" '+(p.seating&&src.startsWith('https:')?'data-st-origin="'+e(src)+'" data-st-fallback="'+e(src.replace('/api/images/gallery_1088_816/thumbnails/','/media/cache/resolve/gallery_xml/'))+'" referrerpolicy="no-referrer" ':'')+'width="1088" height="816" alt="'+(thumb?'':e(views[src].name))+'" decoding="async" '+(thumb&&n>2?'loading="lazy"':'')+'></span>'
+      frame:(src,n,thumb=false)=>'<span class="id-frame fm-frame"><img src="'+e(klerAsset(src))+'" '+(p.seating&&src.startsWith('https:')?'data-st-origin="'+e(src)+'" data-st-fallback="'+e(src.replace('/api/images/gallery_1088_816/thumbnails/','/media/cache/resolve/gallery_xml/'))+'" referrerpolicy="no-referrer" ':'')+'width="1088" height="816" alt="'+(thumb?'':e(views[src].name))+'" decoding="async" '+(thumb&&n>2?'loading="lazy"':'')+'></span>'
     };
   }
   function features(a,e){
@@ -121,7 +121,7 @@
     const accordion=(id,title,content)=>'<details id="'+id+'" class="id-fold"><summary>'+title+chevron+'</summary><div class="id-content">'+content+'</div></details>';
     const drawing=([src,kind])=>{
       const sheet=kind==='space',title=sheet?'Schéma vonkajších rozmerov':'Technický výkres série',ext=sheet?'svg':src.endsWith('.webp')?'webp':'jpg';
-      return '<figure><button class="id-print" type="button" data-art="'+e(src)+'" aria-label="'+title+' – zväčšiť"><img src="'+e(src)+'" alt="'+title+'" loading="lazy">'+magnify+'</button><figcaption><a href="'+e(src)+'" download="'+e(p.slug)+'-'+kind+'.'+ext+'">'+title+' – stiahnuť ('+ext.toUpperCase()+')</a></figcaption></figure>';
+      return '<figure><button class="id-print" type="button" data-art="'+e(src)+'" aria-label="'+title+' – zväčšiť"><img src="'+e(klerAsset(src))+'" alt="'+title+'" loading="lazy">'+magnify+'</button><figcaption><a href="'+e(klerAsset(src))+'" download="'+e(p.slug)+'-'+kind+'.'+ext+'">'+title+' – stiahnuť ('+ext.toUpperCase()+')</a></figcaption></figure>';
     };
     const folds=accordion("produktdetails","Podrobnosti o produkte",specificationTable(p).replace('id="produktdetails"','id="id-table"')+(p.seating?window.KlerSeating.reference(p,e):''))+
       (drawings.length?accordion('zeichnungen',drawings.some(x=>x[1]==='drawing')?'Technické výkresy':'Rozmery a potrebný priestor','<div class="id-drawings">'+drawings.map(drawing).join('')+'</div>'):'')+
@@ -131,7 +131,7 @@
       accordion("hersteller","Bezpečnosť a dokumenty",'<h3>'+e(p.brand)+'</h3><p>'+e(p.title)+(p.sku?'<br>Číslo produktu '+e(p.sku):'')+'</p><a href="'+e(p.url)+'" hreflang="cs">Údaje o výrobcovi a dokumentácia v KLER (CZ)</a>');
     const scene=media.find(x=>x[1]==='scene')||media.find(x=>x[1]==='detail')||media.find(x=>x[1]==='example')||media[0];
     const materials=material.length?'<section class="id-material" id="material"><div><h2>Materiály a farby</h2><dl>'+material.map(k=>'<div><dt>'+e(window.KlerSK.label(k))+'</dt><dd>'+e(a[k])+'</dd></div>').join("")+'</dl><a href="?page=kontakt">Poradiť sa o materiáloch</a></div><figure><button type="button" data-art="'+e(scene[0])+'" aria-label="Zväčšiť obrázok">'+p.album.frame(scene[0],4,true)+'</button><figcaption>'+e(scene[1]==='example'?'Ukážka zariadenia · vyhotovenie sa môže líšiť':p.title)+'</figcaption></figure></section>':'';
-    const related=more.length?'<section class="id-related" id="kollektion"><h2>'+e(models.length?'Kolekcia '+a.Kollektion:'Ďalšie varianty')+'</h2><div class="id-related-grid">'+more.map(x=>'<a href="'+e(q('product',x.slug))+'"><img loading="lazy" src="'+e(x.image)+'" alt=""><strong>'+e(x.title)+'</strong><span>'+e(join([x.facets.Farbe||x.facets.Sitzfarbe,x.facets.Eckausrichtung,dimensions(x.facets)]))+'</span></a>').join("")+'</div><a class="id-reveal" href="'+e(q("q",a.Kollektion))+'">Zobraziť všetky modely</a></section>':'';
+    const related=more.length?'<section class="id-related" id="kollektion"><h2>'+e(models.length?'Kolekcia '+a.Kollektion:'Ďalšie varianty')+'</h2><div class="id-related-grid">'+more.map(x=>'<a href="'+e(q('product',x.slug))+'"><img loading="lazy" src="'+e(klerAsset(x.image))+'" alt=""><strong>'+e(x.title)+'</strong><span>'+e(join([x.facets.Farbe||x.facets.Sitzfarbe,x.facets.Eckausrichtung,dimensions(x.facets)]))+'</span></a>').join("")+'</div><a class="id-reveal" href="'+e(q("q",a.Kollektion))+'">Zobraziť všetky modely</a></section>':'';
     return '<div class="fm-page">'+heading+'<div class="id-top" id="kaufen">'+picturesFor(p)+summary+'</div>'+subnav+'<div class="id-body">'+copy+folds+'</div>'+materials+related+'</div>';
   };
 })();

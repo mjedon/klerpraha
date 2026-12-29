@@ -30,7 +30,7 @@ if (!$handle || fseek($handle, $offset) !== 0 || fstat($handle)['size'] < $offse
     stopImage(503);
 }
 $etag = '"' . $id . '"';
-header('Cache-Control: public, max-age=3600, stale-while-revalidate=86400');
+header('Cache-Control: public, max-age=2592000');
 header('ETag: ' . $etag);
 if (($_SERVER['HTTP_IF_NONE_MATCH'] ?? '') === $etag) {
     http_response_code(304);

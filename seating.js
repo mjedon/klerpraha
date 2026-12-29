@@ -113,7 +113,7 @@
     const fallback=img.dataset.stFallback;
     ev.stopPropagation();
     delete img.dataset.stFallback;
-    if(fallback)img.src=fallback;
+    if(fallback)img.src=klerAsset(fallback);
   },true);
   Object.assign(window.KlerSeating,{install,all,viewToggle,counterpart,variantMenu,reference});
 })();

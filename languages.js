@@ -1,3 +1,12 @@
+// The first deferred script shares the release version with both catalogues.
+const klerAsset = (() => {
+  const version = new URL(document.currentScript.src).searchParams.get('v');
+  return path => {
+    if (!version || !path || !/^[a-z0-9_/-]+[.](?:avif|webp|jpe?g|png|svg|mp4|webm)$/i.test(path) || path.startsWith('//')) return path;
+    return path + '?v=' + encodeURIComponent(version);
+  };
+})();
+
 (() => {
   const links = document.querySelectorAll('a[data-local-language]');
   function update() {

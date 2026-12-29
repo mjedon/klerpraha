@@ -122,8 +122,8 @@
   }
   function productCard(p, short=false) {
     const href=q("product",p.slug);
-    const photo = p.image ? '<div class="ks-card-img"><a href="'+e(href)+'" tabindex="-1" aria-hidden="true"><img src="'+e(p.image)+'" alt="" loading="lazy" decoding="async" width="1088" height="816"></a></div>' : '';
-    const hover = p.roomImage ? '<a href="'+e(href)+'" class="ks-card-scene" tabindex="-1" aria-hidden="true"><img src="'+e(p.roomImage)+'" alt="" loading="lazy" decoding="async"></a>' : '';
+    const photo = p.image ? '<div class="ks-card-img"><a href="'+e(href)+'" tabindex="-1" aria-hidden="true"><img src="'+e(klerAsset(p.image))+'" alt="" loading="lazy" decoding="async" width="1088" height="816"></a></div>' : '';
+    const hover = p.roomImage ? '<a href="'+e(href)+'" class="ks-card-scene" tabindex="-1" aria-hidden="true"><img src="'+e(klerAsset(p.roomImage))+'" alt="" loading="lazy" decoding="async"></a>' : '';
     return '<article class="ks-card'+(p.image?'':' ks-text-only')+'">'+photo+hover+buttonFav(p)+'<a class="ks-card-title" href="'+e(href)+'">'+e(p.title)+'</a>'+(short?'':'<p class="ks-card-description">'+e(brief(p))+'</p>'+(p.seating&&p.optionCount>1?'<a class="st-option-count" href="'+e(href)+'">'+p.optionCount+' Ausführungen</a>':''))+(p.seating&&p.unavailable?'<span class="sf-stock">Zurzeit nicht verfügbar</span>':'')+'<div class="ks-price'+((hasPrice(p.price)&&hasPrice(p.previousPrice)&&p.previousPrice>p.price)?' sale':'')+'">'+kz(p.price)+((hasPrice(p.price)&&hasPrice(p.previousPrice)&&p.previousPrice>p.price)?' <del>'+kz(p.previousPrice)+'</del>':'')+'</div><small class="ks-low">'+(p.minPrice?'Niedrigster Preis der letzten 30 Tage: '+kz(p.minPrice):'')+'</small></article>';
   }
   function home(el) {
@@ -217,8 +217,8 @@
 
     const sale=hasPrice(p.price)&&hasPrice(p.previousPrice)&&p.previousPrice>p.price;
     const back=p.room?[q("room",p.room),rooms[p.room]]:[q("shop","all"),"Möbel und Dekoration"];
-    const picture=p.image?'<div class="ks-full-photo"><button type="button" class="ks-gallery" aria-label="Produktbild vergrößern" data-ks-zoom="'+e(p.slug)+'"><img src="'+e(p.image)+'" alt="'+e(p.title)+'" width="1088" height="816"></button>'+
-      (p.roomImage?'<div class="ks-thumbs"><button type="button" aria-label="Produktansicht" aria-pressed="true" data-ks-thumb="'+e(p.image)+'"><img alt="" src="'+e(p.image)+'"></button><button type="button" aria-label="Raumansicht" aria-pressed="false" data-ks-thumb="'+e(p.roomImage)+'"><img alt="" src="'+e(p.roomImage)+'"></button></div>':'')+'</div>':'';
+    const picture=p.image?'<div class="ks-full-photo"><button type="button" class="ks-gallery" aria-label="Produktbild vergrößern" data-ks-zoom="'+e(p.slug)+'"><img src="'+e(klerAsset(p.image))+'" alt="'+e(p.title)+'" width="1088" height="816"></button>'+
+      (p.roomImage?'<div class="ks-thumbs"><button type="button" aria-label="Produktansicht" aria-pressed="true" data-ks-thumb="'+e(klerAsset(p.image))+'"><img alt="" src="'+e(klerAsset(p.image))+'"></button><button type="button" aria-label="Raumansicht" aria-pressed="false" data-ks-thumb="'+e(klerAsset(p.roomImage))+'"><img alt="" src="'+e(klerAsset(p.roomImage))+'"></button></div>':'')+'</div>':'';
     const summary='<div class="ks-summary">'+(sale?'<span class="ks-discount">Rabatt '+Math.round((1-p.price/p.previousPrice)*100)+' %</span>':'')+
       '<h1>'+e(p.title)+'</h1>'+(p.sku?'<small>Artikelnummer: '+e(p.sku)+'</small>':'')+
       '<p class="ks-description" aria-label="Produktbeschreibung">'+e(p.description)+'</p>'+
@@ -238,7 +238,7 @@
     if(!items.length) return crumb("Warenkorb")+'<h1>Warenkorb</h1>'+empty("Ihr Warenkorb ist leer.","?shop=all","Produkte entdecken");
     return crumb("Warenkorb")+'<h1>Warenkorb</h1><div class="ks-bag">'+items.map(([id,n])=>{
       const p=index.get(id);
-      return '<div class="ks-bag-line"><a href="'+e(q("product",id))+'">'+(p.image?'<img alt="" src="'+e(p.image)+'">':'Produkt ansehen')+'</a><div><h2><a href="'+e(q("product",id))+'">'+e(p.title)+'</a></h2>'+(p.corner?'<p>Chaiselongue '+e(p.corner.toLowerCase())+' · Amaral 56</p>':p.furniture?'<p>'+e([brief(p),p.facets.Eckausrichtung,p.facets.Ausführung].filter(Boolean).join(' · '))+'</p>':'')+'<span>'+kz(p.price)+' / Stück</span><div class="ks-step"><button data-ks-step="-1" data-id="'+e(id)+'" aria-label="Menge verringern"'+(n<=1?' disabled':'')+'>−</button><span aria-label="Menge">'+n+'</span><button data-ks-step="1" data-id="'+e(id)+'" aria-label="Menge erhöhen"'+(n>=99?' disabled':'')+'>+</button></div><a class="ks-to-shop" href="'+e(p.url)+'" hreflang="cs">Bei KLER bestellen (CZ)</a></div><strong>'+kz(p.price*n)+'</strong><button class="ks-remove" data-ks-remove="'+e(id)+'" aria-label="'+e(p.title)+' aus dem Warenkorb entfernen">'+trash+'</button></div>';
+      return '<div class="ks-bag-line"><a href="'+e(q("product",id))+'">'+(p.image?'<img alt="" src="'+e(klerAsset(p.image))+'">':'Produkt ansehen')+'</a><div><h2><a href="'+e(q("product",id))+'">'+e(p.title)+'</a></h2>'+(p.corner?'<p>Chaiselongue '+e(p.corner.toLowerCase())+' · Amaral 56</p>':p.furniture?'<p>'+e([brief(p),p.facets.Eckausrichtung,p.facets.Ausführung].filter(Boolean).join(' · '))+'</p>':'')+'<span>'+kz(p.price)+' / Stück</span><div class="ks-step"><button data-ks-step="-1" data-id="'+e(id)+'" aria-label="Menge verringern"'+(n<=1?' disabled':'')+'>−</button><span aria-label="Menge">'+n+'</span><button data-ks-step="1" data-id="'+e(id)+'" aria-label="Menge erhöhen"'+(n>=99?' disabled':'')+'>+</button></div><a class="ks-to-shop" href="'+e(p.url)+'" hreflang="cs">Bei KLER bestellen (CZ)</a></div><strong>'+kz(p.price*n)+'</strong><button class="ks-remove" data-ks-remove="'+e(id)+'" aria-label="'+e(p.title)+' aus dem Warenkorb entfernen">'+trash+'</button></div>';
     }).join("")+'</div><div class="ks-total"><span>Zwischensumme</span><strong>'+kz(items.reduce((sum,[id,n])=>sum+index.get(id).price*n,0))+'</strong></div><p class="ks-order-note">Ihre Auswahl ist auf diesem Gerät gespeichert. Auf der verlinkten KLER-Produktseite wählen Sie die Ausführung und schließen die Bestellung im tschechischen Onlineshop ab.</p>';
   }
   function catTitle(slug){
@@ -445,7 +445,7 @@
     const d=document.createElement("dialog");
     d.className="ks-lightbox";
     d.setAttribute("aria-label",p.title);
-    d.innerHTML='<button autofocus aria-label="Bild schließen">×</button><img src="'+e(src || p.image)+'" alt="'+e(p.title)+'">';
+    d.innerHTML='<button autofocus aria-label="Bild schließen">×</button><img src="'+e(klerAsset(src || p.image))+'" alt="'+e(p.title)+'">';
     d.addEventListener("close",()=>d.remove());
     d.addEventListener("click",event=>{if(event.target===d||event.target.closest("button"))d.close();});
     document.body.append(d);

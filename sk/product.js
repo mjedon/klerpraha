@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const {story,gallery,layouts,left,right}=window.KlerIdillio;
-  const asset = id => "idillio/"+id+".jpg";
+  const asset = id => klerAsset("idillio/"+id+".jpg");
   const showroom = "?page=showroom%2Fprodejna-kler-residenza-pruhonice";
   const isFabric = id => ["105-12","104-04","106-15"].includes(id);
   const isPlan = id => ["105-11","104-03","103-03","106-14"].includes(id);
@@ -89,7 +89,7 @@
       accordion("planung","Poradenstvo pri zariaďovaní v KLER Residenza",'<p>Aká zostava sa hodí do vášho interiéru? Prineste si pôdorys alebo rozmery miestnosti. S poradcami KLER Residenza si môžete naplánovať rozloženie modulov a vybrať poťahy i farby. Dohodnite si termín vopred, aby sa vám poradcovia mohli naplno venovať.</p><a href="?page=navrh-interieru">Návrh interiéru</a>')+
       accordion("garantie","Záruka",'<p>KLER Residenza uvádza pre tento nábytok v Česku záruku 24 mesiacov od dátumu nákupu. Presné podmienky dostanete pri kúpe.</p><a href="?page=zaruka">Zobraziť záručné podmienky</a>')+
       accordion("hersteller","Bezpečnosť a dokumenty",'<h3>Výrobca</h3><p>KLER S.A.<br>ul. Piastowska 39b, 46-380 Dobrodzień, Poľsko</p><a href="'+e(p.url)+'" hreflang="cs">Údaje o výrobcovi a dokumenty v KLER (CZ)</a>');
-    const links=(id,title,list,href,action)=>'<section id="'+id+'" class="id-related"><h2>'+title+'</h2><div class="id-related-grid">'+list.map(x=>'<a href="'+e(q("product",x.slug))+'"><img loading="lazy" src="'+e(x.image)+'" alt=""><strong>'+e(x.title)+'</strong><span>'+e(x.story?[x.facets.Länge||x.facets.Breite,x.facets.Tiefe].join(" × ").replace(" cm × "," × ")+" · "+x.facets.Farbe:x.facets.Farbe||x.facets.Material||"")+'</span></a>').join("")+'</div><a class="id-reveal" href="'+href+'">'+action+'</a></section>';
+    const links=(id,title,list,href,action)=>'<section id="'+id+'" class="id-related"><h2>'+title+'</h2><div class="id-related-grid">'+list.map(x=>'<a href="'+e(q("product",x.slug))+'"><img loading="lazy" src="'+e(klerAsset(x.image))+'" alt=""><strong>'+e(x.title)+'</strong><span>'+e(x.story?[x.facets.Länge||x.facets.Breite,x.facets.Tiefe].join(" × ").replace(" cm × "," × ")+" · "+x.facets.Farbe:x.facets.Farbe||x.facets.Material||"")+'</span></a>').join("")+'</div><a class="id-reveal" href="'+href+'">'+action+'</a></section>';
     const options=goods.filter(x=>x.story&&!x.corner&&x.slug!==p.slug);
     const family=[options.find(x=>layouts[x.slug]==='104'),options.find(x=>layouts[x.slug]==='99'),options.find(x=>layouts[x.slug]==='97'),options.find(x=>layouts[x.slug]==='106'),...options];
     if(!p.corner) family.unshift(goods.find(x=>x.slug===left));
