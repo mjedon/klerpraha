@@ -4,6 +4,16 @@ Vývoj probíhá ve větvi [staging](https://github.com/mjedon/klerpraha/tree/st
 
 ## Připraveno k vydání
 
+### Odkazy v PDF katalozích
+
+- V obou katalozích vede všech 32 odkazů na katalog, místnosti, produkty a showroom na https://kler-praha.cz v příslušném jazyce. Vzhled všech 12 stran zůstal stejný.
+
+## Vydáno na ostrý web
+
+### 0.0.2 • 29. 12. 2026
+
+- [Vydání katalogu](https://github.com/mjedon/klerpraha/pull/1) ověřeno na kler-praha.cz i www.kler-praha.cz v obou jazycích.
+
 ### Dokumentace • 29. 12. 2026
 
 - Přidána společná pravidla pro Codex a Claude Code v [AGENTS.md](AGENTS.md), pokyny pro Claude Code v [CLAUDE.md](CLAUDE.md) a tato historie změn.
@@ -15,8 +25,6 @@ Vývoj probíhá ve větvi [staging](https://github.com/mjedon/klerpraha/tree/st
 - Zachováno vyhledávání, filtry, stránkování, galerie a ukládání oblíbených položek a košíku v prohlížeči. Dokončení objednávky probíhá na KLER.eu.
 - [d1fa0bd](https://github.com/mjedon/klerpraha/commit/d1fa0bdbaa65828e621084da2f874c8f83c230d0) – upraveny odkazy na německé kolekce a pravidla mezipaměti pro HTML, CSS a JavaScript na testovací doméně.
 - Ověřeny [německá verze](https://test.kler-praha.cz/), [slovenská verze](https://test.kler-praha.cz/slovensky), [kolekce](https://test.kler-praha.cz/?page=inspirace/doporucene-kolekce) a [sedačky](https://test.kler-praha.cz/?category=sedacky). Při kontrole zůstala na produkci verze 0.0.1.
-
-## Vydáno na ostrý web
 
 ### 0.0.1 • 29. 12. 2026
 
