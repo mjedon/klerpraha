@@ -1,7 +1,6 @@
-# Keep the short Slovak URL shared by the original site, including its query string.
 RewriteEngine On
-RewriteRule ^slovensky/$ /slovensky [R=302,L]
-RewriteRule ^(?:index\.html|slovensky(?:\.html)?)?$ catalog-page.php [L]
+# Route only language entry points. Static files such as /sk/shop.js stay accessible.
+RewriteRule ^(?:(?:de|sk)/?|index\.html|slovensky(?:/|\.html)?)?$ catalog-page.php [L]
 RewriteRule ^_styles/[0-9a-f]{16}/((?:fonts|navigation)\.css|(?:fonts|nav-media)/[A-Za-z0-9_-]+\.woff2?)$ $1 [L]
 
 # Real files take precedence, so a single product photo can be updated by Git.

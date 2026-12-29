@@ -11,7 +11,7 @@ Platí pro celý repozitář `mjedon/klerpraha`. Codex a Claude Code se při úp
 
 ## Struktura webu
 
-- Německá verze začíná v `templates/index.html`, slovenská v `templates/slovensky.html`. Krátkou adresu `/slovensky` zajišťuje `.htaccess`. Přepínač v `languages.js` zachovává parametry stránky.
+- Německá verze začíná v `templates/index.html`, slovenská v `templates/slovensky.html`. Adresy `/de/` a `/sk/` obsluhuje `catalog-page.php` přes `.htaccess`. Kořen webu přesměruje na český web KLER. Staré odkazy do katalogu zachovávají parametry. Přepínač v `languages.js` zachovává parametry stránky.
 - Katalog, oblíbené a košík obsluhují `shop.js` a `sk/shop.js`. Zachovej identifikátory produktů, obě jazykové verze, odkazy a kompatibilitu uložených položek.
 - Fotografie načítá `catalog-image.php` podle indexů v `assets-bundles/`. Pro výměnu jedné fotografie lze vložit skutečný soubor na původní relativní cestu. Neměň obsah archivů bez odpovídající obnovy indexů.
 - VEDOS nasazuje kořen větve přímo do webového adresáře. V repozitáři není povinný sestavovací krok. Změny pravidel hostingu a publikování vyžadují zvláštní zadání.
