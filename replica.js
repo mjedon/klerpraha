@@ -14,7 +14,7 @@
         const heading = document.createElement('h1');
         heading.textContent = 'Seite nicht gefunden';
         const link = document.createElement('a');
-        link.href = './';
+        link.href = '/de/';
         link.textContent = 'Zur Startseite';
         view.replaceChildren(heading, link);
         view.classList.add('not-found');

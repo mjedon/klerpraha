@@ -3,7 +3,7 @@ const klerAsset = (() => {
   const version = new URL(document.currentScript.src).searchParams.get('v');
   return path => {
     if (!version || !path || !/^[a-z0-9_/-]+[.](?:avif|webp|jpe?g|png|svg|mp4|webm)$/i.test(path) || path.startsWith('//')) return path;
-    return path + '?v=' + encodeURIComponent(version);
+    return (path.startsWith('/') ? path : '/' + path) + '?v=' + encodeURIComponent(version);
   };
 })();
 
@@ -11,7 +11,7 @@ const klerAsset = (() => {
   const links = document.querySelectorAll('a[data-local-language]');
   function update() {
     for (const link of links) {
-      const path = link.hreflang === 'sk' ? 'slovensky' : './';
+      const path = link.hreflang === 'sk' ? '/sk/' : '/de/';
       link.href = path + location.search + location.hash;
     }
   }

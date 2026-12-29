@@ -4,6 +4,12 @@ Vývoj probíhá ve větvi [staging](https://github.com/mjedon/klerpraha/tree/st
 
 ## Připraveno k vydání
 
+### Adresy jazykových verzí
+
+- Domovská stránka / přesměruje na https://kler.eu/cz/. Německý katalog je na /de/ a slovenský na /sk/. Přepínač zachová zobrazený produkt, parametry i kotvu.
+- Původní odkazy na katalog včetně /slovensky a /index.html přejdou na odpovídající jazykovou adresu. Odkazy v obou PDF používají nové cesty přímo.
+- Statické soubory i stahování katalogů využívají společné cesty z kořene webu.
+
 ### Mezipaměť a automatické verzování souborů
 
 - Apache předává obě jazykové stránky skriptu catalog-page.php. Verze místních souborů vychází z adresáře nasazení a metadat souborů. Při výměně katalogů se odkazy změní bez ručního přepisování HTML. Stejnou verzi používají dynamické galerie a písma.
