@@ -1,0 +1,21 @@
+# Keep the short Slovak URL shared by the original site, including its query string.
+RewriteEngine On
+RewriteRule ^slovensky/$ /slovensky [R=302,L]
+RewriteRule ^slovensky$ slovensky.html [L]
+
+# Real files take precedence, so a single product photo can be updated by Git.
+RewriteRule ^assets-bundles(?:/|$) - [F,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(catalog-photos|collections|furniture|idillio|info|product-photos|seating)/[A-Za-z0-9._/-]+\.(webp|avif|jpg)$ catalog-image.php [L]
+
+<IfModule mod_headers.c>
+  <IfModule mod_setenvif.c>
+    SetEnvIfNoCase Host "^test\.kler-praha\.cz(:[0-9]+)?$" kler_preview=1
+    Header always set X-Robots-Tag "noindex, nofollow" env=kler_preview
+    # Staging uses the same filenames across releases. Revalidate application
+    # files on navigation while keeping the normal caching policy for media.
+    <FilesMatch "\.(html|js|css)$">
+      Header set Cache-Control "no-cache, must-revalidate" env=kler_preview
+    </FilesMatch>
+  </IfModule>
+</IfModule>
