@@ -38,11 +38,15 @@ echo preg_replace_callback(
     '~\b(src|srcset|href|poster|data-mobile-poster)="([a-zA-Z0-9_/-][a-zA-Z0-9_./-]*\.(?:js|css|svg|webp|avif|jpe?g|png|mp4|webm|pdf))"~i',
     static function (array $match) use ($version): string {
         [, $attribute, $url] = $match;
+        // Static PDF responses on WMS override the configured one-hour lifetime.
+        if (str_ends_with($url, '.pdf')) {
+            return $attribute . '="catalog-download.php?file=' . $url . '&amp;v=' . $version . '"';
+        }
         // A versioned directory also versions relative font URLs in CSS.
         if (in_array($url, ['fonts.css', 'navigation.css'], true)) {
             return $attribute . '="/_styles/' . $version . '/' . $url . '"';
         }
         return $attribute . '="' . $url . '?v=' . $version . '"';
     },
-    file_get_contents(__DIR__ . '/' . $template)
+    file_get_contents(__DIR__ . '/templates/' . $template)
 );

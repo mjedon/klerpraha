@@ -11,7 +11,7 @@ const klerAsset = (() => {
   const links = document.querySelectorAll('a[data-local-language]');
   function update() {
     for (const link of links) {
-      const path = link.hreflang === 'sk' ? 'slovensky.html' : './';
+      const path = link.hreflang === 'sk' ? 'slovensky' : './';
       link.href = path + location.search + location.hash;
     }
   }

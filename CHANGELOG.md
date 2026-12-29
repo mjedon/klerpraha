@@ -7,7 +7,7 @@ Vývoj probíhá ve větvi [staging](https://github.com/mjedon/klerpraha/tree/st
 ### Mezipaměť a automatické verzování souborů
 
 - Apache předává obě jazykové stránky skriptu catalog-page.php. Verze místních souborů vychází z adresáře nasazení a metadat souborů. Při výměně katalogů se odkazy změní bez ručního přepisování HTML. Stejnou verzi používají dynamické galerie a písma.
-- Produkční HTML má platnost 5 minut, PDF, JS a CSS 1 hodinu, fotografie, videa a písma 30 dní. Testovací HTML, JS a CSS vyžadují ověření při dalším použití. Původní přímé adresy PDF mohou zůstat v mezipaměti.
+- Produkční HTML má platnost 5 minut, PDF, JS a CSS 1 hodinu, fotografie, videa a písma 30 dní. Testovací HTML, JS a CSS vyžadují ověření při dalším použití. Šablony jsou v templates/. Odkazy na PDF používají catalog-download.php, protože VEDOS nastavuje statickým PDF platnost 30 dní. Původní přímé adresy PDF mohou zůstat v mezipaměti.
 
 ## Vydáno na ostrý web
 

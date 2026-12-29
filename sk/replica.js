@@ -14,7 +14,7 @@
         const heading = document.createElement('h1');
         heading.textContent = 'Stránka sa nenašla';
         const link = document.createElement('a');
-        link.href = 'slovensky.html';
+        link.href = 'slovensky';
         link.textContent = 'Domov';
         view.replaceChildren(heading, link);
         view.classList.add('not-found');

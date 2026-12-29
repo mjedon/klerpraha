@@ -147,7 +147,7 @@
     if ("ResizeObserver" in window) new ResizeObserver(update).observe(rail);
   }
   function crumb(label, parent) {
-    return '<nav class="ks-crumb" aria-label="Navigačná cesta"><a href="slovensky.html">Domov</a> <span>/</span> '+(parent?'<a href="'+e(parent[0])+'">'+e(parent[1])+'</a> <span>/</span> ':'')+'<span>'+e(label)+'</span></nav>';
+    return '<nav class="ks-crumb" aria-label="Navigačná cesta"><a href="slovensky">Domov</a> <span>/</span> '+(parent?'<a href="'+e(parent[0])+'">'+e(parent[1])+'</a> <span>/</span> ':'')+'<span>'+e(label)+'</span></nav>';
   }
   function collectionLink(item){
     return '<a href="'+e(item[0])+'" class="ks-chip">'+e(item[1])+'</a>';
