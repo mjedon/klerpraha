@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f8f3e9">
+  <meta name="generator" content="ChatGPT Codex">
+  <title>KLER PRAHA — Testovací verze 0.0.1</title>
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      background: #f8f3e9;
+      color: #382220;
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: linear-gradient(#f8f3e9 28%, #f5e6d1 76%, #edd3b6);
+      overflow: hidden;
+    }
+    header { text-align: center; margin: auto; padding: 3.5rem 1rem 1.5rem }
+    h1 {
+      font: normal clamp(4.5rem, 11vw, 10.5rem)/1 Georgia, "Times New Roman", serif;
+      letter-spacing: .075em;
+      text-indent: .075em;
+      margin: 0;
+    }
+    h1 span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .95em;
+      margin-top: .75em;
+      color: #8d4331;
+      font: 500 clamp(.875rem, 1.4vw, 1.25rem)/1.4 system-ui, sans-serif;
+      letter-spacing: .55em;
+      text-indent: .55em;
+    }
+    h1 span::before, h1 span::after {
+      content: "";
+      height: 1px;
+      width: 3em;
+      background: #b68266;
+    }
+    p { margin: 2rem 0 0; color: #5b4239; letter-spacing: .03em }
+    .panorama {
+      display: block;
+      width: 100%;
+      height: clamp(13rem, 42vh, 37vw);
+      min-height: max(13rem, 25.5vw);
+    }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.45rem 5vw;
+      gap: .5rem;
+      background: #382220;
+      color: #f9ecdc;
+      font-size: .875rem;
+      letter-spacing: .03em;
+    }
+    @media (max-width: 40rem) {
+      footer { flex-direction: column; font-size: .8125rem; gap: .25rem }
+      .panorama { height: 32svh }
+      h1 { font-size: 21vw }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>KLER <span>PRAHA</span></h1>
+      <p>Testovací verze <strong>0.0.1</strong></p>
+    </header>
+    <svg class="panorama" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sun" x2="0" y2="1">
+          <stop stop-color="#df7041"/><stop offset="1" stop-color="#f6bd7e"/>
+        </linearGradient>
+        <pattern id="roofs" width="138" height="90" patternUnits="userSpaceOnUse" y="185">
+          <path fill="#ac6045" d="M0 90V35L13 19H37L44 34V27L62 8L81 28V37L90 26H104V15H109V26H127L138 35V90Z"/>
+          <path fill="#8b4736" d="M0 35H44V90H0ZM81 37H138V90H81Z"/>
+          <path stroke="#ecc196" stroke-width="3" stroke-dasharray="3 8" d="M9 46H43M49 32H79M50 46H78M88 46H135"/>
+        </pattern>
+        <g id="spire">
+          <path d="M-12 0V-83H-15L-11-89L-10-109L-8-98L0-146L8-98L10-109L11-89L15-83H12V0Z"/>
+          <path stroke="#e1ae80" stroke-width="3" d="M-5-76V-62M4-76V-62"/>
+        </g>
+        <g id="tower">
+          <path d="M-31 0V-95H-36L-32-106V-123L-28-109L-21-150L-17-138H17L21-150L28-109L32-123V-106L36-95H31V0Z"/>
+          <path fill="#d29567" d="M-25-94H25V-91H-25ZM-17-70V-81Q-14-87-11-81V-70ZM-3-70V-81Q0-87 3-81V-70ZM11-70V-81Q14-87 17-81V-70Z"/>
+        </g>
+        <pattern id="bridge" width="200" height="124" patternUnits="userSpaceOnUse" y="248" x="100">
+          <path fill="#522e28" d="M0 74V0H200V74H183C181-2 19-2 17 74Z"/>
+          <path fill="#382220" d="M0 77V24L12 54V77ZM200 77V24L188 54V77Z"/>
+          <path stroke="#b67854" stroke-width="2" d="M0 5H200"/>
+        </pattern>
+      </defs>
+      <circle cx="900" cy="147" r="101" fill="url(#sun)"/>
+      <path fill="#eac4a2" d="M0 110Q156 115 320 158T740 170Q815 180 910 170T1290 136Q1420 130 1600 75V287H0Z"/>
+      <path fill="#ca8761" d="M0 185Q95 112 246 134T505 166Q690 203 787 203T1103 169Q1361 157 1600 130V290H0Z"/>
+      <g fill="#97553e">
+        <path d="M80 185V128H131V112H262V124H391V108H542V125H610V142H658V215Z"/>
+        <path d="M252 132V91L288 63L306 73H352V64L369 33L386 75L421 96V135Z"/>
+        <use href="#spire" transform="translate(288 135) scale(.83)"/>
+        <use href="#spire" transform="translate(311 135) scale(.83)"/>
+        <use href="#spire" transform="translate(369 135) scale(.88)"/>
+      </g>
+      <path fill="#b46b4f" d="M0 138Q272 120 448 156T855 240Q1140 147 1600 153V291H0Z"/>
+      <path fill="url(#roofs)" d="M0 185H1600V274H0Z"/>
+      <g fill="#743b30">
+        <use href="#spire" x="583" y="256"/>
+        <use href="#spire" x="643" y="256"/>
+        <path d="M586 254V189L612 153L640 189V254Z"/>
+        <use href="#tower" x="1031" y="252"/>
+        <use href="#tower" transform="translate(1090 249) scale(.69)"/>
+        <use href="#spire" x="1350" y="257"/>
+        <path d="M1202 251V180Q1202 146 1231 138L1235 113L1239 138Q1268 146 1268 180V251Z"/>
+      </g>
+      <path fill="#efc799" d="M0 263H1600V400H0Z"/>
+      <path fill="#fae4b7" d="M808 273H989L888 279L976 282L825 288L960 293L857 302L950 314L830 320L988 327L812 340L943 347L857 357L960 365L875 368L925 377H833L895 366L810 354L910 341L828 335L932 328L814 320L904 307Z"/>
+      <path fill="url(#bridge)" d="M0 248H1600V330H0Z"/>
+      <path fill="none" stroke="#ad6b4c" stroke-width="2" d="M0 326H175M256 326H412M468 326H609M664 326H741M1060 326H1168M1200 326H1374M1420 326H1600M200 341H321M492 336H566M739 348H805M950 338H1004M1130 350H1215M1264 337H1353M127 366H462M559 361H677M700 371H833M1072 365H1467"/>
+      <path fill="#382220" d="M0 300L252 356L471 368L407 375L635 384L564 390L865 397L1150 383L1125 377L1300 367L1600 309V400H0Z"/>
+    </svg>
+  </main>
+  <footer>
+    <time datetime="2026-12-29">29. 12. 2026</time>
+    <span>Nahráno přes ChatGPT Codex</span>
+  </footer>
+</body>
+</html>
