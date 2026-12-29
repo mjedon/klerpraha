@@ -12,5 +12,10 @@ RewriteRule ^(catalog-photos|collections|furniture|idillio|info|product-photos|s
   <IfModule mod_setenvif.c>
     SetEnvIfNoCase Host "^test\.kler-praha\.cz(:[0-9]+)?$" kler_preview=1
     Header always set X-Robots-Tag "noindex, nofollow" env=kler_preview
+    # Staging uses the same filenames across releases. Revalidate application
+    # files on navigation while keeping the normal caching policy for media.
+    <FilesMatch "\.(html|js|css)$">
+      Header set Cache-Control "no-cache, must-revalidate" env=kler_preview
+    </FilesMatch>
   </IfModule>
 </IfModule>
